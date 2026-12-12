@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kiuix — AI Automation &amp; UGC Ads</title>
+  <meta name="description" content="kiuix builds AI automation and UGC ad creative for brands worldwide.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060708'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='30' font-weight='700' fill='%23a8f0d1' text-anchor='middle'%3Ek%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <button class="wordmark" id="wordmark" type="button" aria-label="kiuix home">kiuix</button>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">UGC ads</a>
+      <a href="#founder">Founder</a>
+    </nav>
+    <a class="nav-cta" id="navContact" href="#contact">Contact</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video id="heroVideo" class="hero-video" autoplay muted loop playsinline poster="/assets/hero-poster.jpg">
+        <source src="/assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">AI automation · UGC ads · Worldwide</p>
+        <h1 id="heroHeadline">AI automation &amp; UGC ads that help brands grow.</h1>
+        <p class="hero-sub" id="heroSubtext"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="heroCta" href="https://wa.me/8801643684240" target="_blank" rel="noopener">Start a conversation</a>
+          <a class="btn btn-ghost" href="#work">See UGC ads</a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI replies</span><i></i><span>Lead follow-up</span><i></i><span>UGC video ads</span><i></i>
+        <span>Booking automation</span><i></i><span>Ad hooks &amp; scripts</span><i></i><span>CRM workflows</span><i></i>
+        <span>AI replies</span><i></i><span>Lead follow-up</span><i></i><span>UGC video ads</span><i></i>
+        <span>Booking automation</span><i></i><span>Ad hooks &amp; scripts</span><i></i><span>CRM workflows</span><i></i>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="section-head reveal">
+        <p class="eyebrow">What we do</p>
+        <h2>Systems that save time.<br>Creative that stops the scroll.</h2>
+      </div>
+      <div class="services" id="servicesGrid"></div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-head reveal">
+        <p class="eyebrow">UGC ads collection</p>
+        <h2>Short ads, built around the hook.</h2>
+        <p class="section-note">Demo concepts are labelled clearly until real campaign videos are added.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="UGC categories"></div>
+      <div class="ugc-grid" id="ugcGrid"></div>
+    </section>
+
+    <section class="section process">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>Simple process, clear next step.</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><strong>01</strong><h3>Tell us the goal</h3><p>Share your product, audience, and what is slowing your team down.</p></li>
+        <li class="reveal"><strong>02</strong><h3>We map the system</h3><p>You get a practical automation or ad concept plan before anything is built.</p></li>
+        <li class="reveal"><strong>03</strong><h3>Build &amp; test</h3><p>We build, test with real examples, and refine the words until they sound like your brand.</p></li>
+        <li class="reveal"><strong>04</strong><h3>Launch &amp; improve</h3><p>Go live, watch what people respond to, and improve the hooks and workflows.</p></li>
+      </ol>
+    </section>
+
+    <section class="section founder" id="founder">
+      <div class="founder-photo reveal">
+        <img id="founderPhoto" src="/assets/founder.jpg" alt="Founder of kiuix">
+      </div>
+      <div class="founder-copy reveal">
+        <p class="eyebrow">Founder</p>
+        <h2 id="founderName">Tanzil Ahammad</h2>
+        <p id="founderBio"></p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal">
+        <p class="eyebrow">Start here</p>
+        <h2>Tell us what you want to automate — or the product you want to sell.</h2>
+        <div class="contact-actions">
+          <a class="btn btn-primary" id="contactWhatsApp" href="https://wa.me/8801643684240" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" id="contactInstagram" href="https://instagram.com/kiui_x" target="_blank" rel="noopener">Instagram @kiui_x</a>
+          <a class="btn btn-ghost" id="contactEmail" href="mailto:hello@kiuix.shop">hello@kiuix.shop</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-mark">kiuix</span>
+    <span>AI automation &amp; UGC ads for brands worldwide.</span>
+  </footer>
+
+  <div class="admin-shell" id="adminShell" hidden>
+    <div class="admin-panel" role="dialog" aria-modal="true" aria-label="Admin panel">
+      <div class="admin-top">
+        <strong>kiuix admin</strong>
+        <button type="button" class="admin-close" id="adminClose">Close</button>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

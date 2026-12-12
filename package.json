@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "description": "kiuix agency website + hidden admin panel (Vercel + Neon Postgres free tier)",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "kiuix-live-site",
+  "private": true,
+  "scripts": {
+    "check": "node --check app.js && node --check api/site.js && node --check api/admin.js && node --check lib/db.js && node --check lib/auth.js && node --check lib/defaults.js",
+    "test": "node tests/run-tests.js",
+    "build": "node scripts/build-assets.js"
+  },
+  "version": "1.0.0"
+}
