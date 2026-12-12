@@ -43,6 +43,16 @@ module.exports = async function handler(req, res) {
       return;
     }
 
+    if (action === 'changePassword') {
+      if (!(await auth.requireAdmin(req))) {
+        send(res, 401, { ok: false, error: 'Please log in to the admin panel first.' });
+        return;
+      }
+      const result = await auth.changePassword(body.currentPassword, body.newPassword);
+      send(res, result.ok ? 200 : (result.status || 400), result);
+      return;
+    }
+
     if (action === 'logout') {
       await auth.logout(req, res);
       send(res, 200, { ok: true });
@@ -51,18 +61,26 @@ module.exports = async function handler(req, res) {
 
     // Every write below requires a valid server-side session.
     if (!(await auth.requireAdmin(req))) {
-      send(res, 401, { ok: false, error: 'Please log in to admin first.' });
+      send(res, 401, { ok: false, error: 'Please log in to the admin panel first.' });
       return;
     }
 
     if (action === 'saveSettings') {
-      const settings = await saveSettings(body.settings || {});
-      send(res, 200, { ok: true, settings });
+      try {
+        const settings = await saveSettings(body.settings || {});
+        send(res, 200, { ok: true, settings });
+      } catch (err) {
+        send(res, 400, { ok: false, error: err.message });
+      }
       return;
     }
     if (action === 'saveUgc') {
-      const item = await upsertUgc(body.item || {});
-      send(res, 200, { ok: true, item });
+      try {
+        const item = await upsertUgc(body.item || {});
+        send(res, 200, { ok: true, item, id: item.id });
+      } catch (err) {
+        send(res, 400, { ok: false, error: err.message });
+      }
       return;
     }
     if (action === 'deleteUgc') {

@@ -1,14 +1,18 @@
 # kiuix live site + admin panel
 
-Deployable version of the kiuix agency website (AI automation + UGC ads) with a hidden,
-password-protected admin panel. Built for **free hosting: Vercel + Neon Postgres free tier**.
-Nothing in this folder deploys itself — follow the steps below when the owner approves.
+Faithful port of the approved preview artifact **kiuix-agency-website** ("Content that
+sells. Systems that never sleep.") — same React components, copy, layout, and admin
+fields — with only the data layer swapped to **Vercel serverless API + Neon Postgres
+free tier**. Do not redesign or rewrite copy here; the preview is the source of truth.
 
 ## What is inside
 
-- `index.html`, `styles.css`, `app.js` — public website (static, mobile-first).
-- `assets/hero.mp4` — owner's hero video, compressed for web (~350 KB, muted loop).
-- `assets/founder.jpg`, `assets/hero-poster.jpg`.
+- `src/App.tsx`, `src/Admin.tsx`, `src/theme.css`, `src/video.ts` — preview client,
+  copied verbatim except data-layer imports (see `src/api.ts` / `src/types.ts`).
+- `assets-src/*.b64` — hero video / poster / founder photo as text (GitHub push is
+  text-only); `scripts/build-assets.js` decodes them to `public/assets/` at build time.
+- Vite + React + Tailwind build (`npm run build` → `dist/`); `api/` functions deploy
+  alongside on Vercel.
 - `api/site.js` — public data API (falls back to built-in defaults if the database is missing).
 - `api/admin.js` — admin API. Every write requires a valid server-side session.
 - `lib/db.js` — Neon/Postgres access; creates tables and seeds defaults + 6 DEMO CONCEPT
@@ -17,7 +21,7 @@ Nothing in this folder deploys itself — follow the steps below when the owner 
 - `tests/run-tests.js` — local checks that need no secrets: `npm test`.
 
 Admin is **not visible** on the public site. The owner opens it by tapping the
-**kiuix** wordmark **5 times within 3 seconds**, or by opening the site with **`#admin`**
+**kiuix.** wordmark **5 times within 3 seconds**, or by opening the site with **`#admin`**
 at the end of the URL. Hiding the entry is for discretion; the password is the real lock.
 
 ## Environment variables (required)
@@ -43,9 +47,10 @@ password is set you may rotate/remove `SETUP_TOKEN`; setup is refused once a pas
    Do not share it in chat or commit it.
 
 ### 2. Put this folder on Vercel
-Option A — GitHub (recommended): create a private GitHub repo, push this folder, then in
-Vercel choose **Add New → Project**, import the repo, keep defaults (no build command needed),
-and deploy.
+Option A — GitHub (recommended): push this folder to `raihan533-design/kiuix`; Vercel
+project `kiuix` builds it with `npm run build` and serves `dist/` (see `vercel.json`).
+Delete the old root `app.js` / `styles.css` from the repo — they are the rejected
+rewrite and are no longer used.
 
 Option B — Vercel CLI from this folder:
 ```bash
@@ -61,8 +66,8 @@ vercel --prod # production deploy, only when the owner approves
 3. Open the site. The database tables and demo content are created automatically.
 
 ### 4. Owner sets the admin password (do this immediately after first deploy)
-1. Open the live site and tap **kiuix** 5 times quickly (or add `#admin` to the URL).
-2. Enter the `SETUP_TOKEN` value and choose an admin password (8+ characters, twice).
+1. Open the live site and tap **kiuix.** 5 times quickly (or add `#admin` to the URL).
+2. Enter the `SETUP_TOKEN` value and choose an admin password (6+ characters, twice).
 3. Keep the password safe — **there is no password reset**.
 4. From then on, the same secret entry asks for that password.
 
@@ -89,9 +94,11 @@ MX/SPF records. **Never delete or edit MX, SPF, or DKIM records.**
 ## Local checks
 
 ```bash
-npm test        # logic tests with no database/secrets
-npm run check   # syntax check
-npx serve .     # optional: view the static site (API needs Vercel/Neon to save data)
+npm install
+npm test        # exact-copy/schema/auth tests with no database/secrets
+npm run check   # TypeScript + API syntax check
+npm run build   # decode assets + Vite production build to dist/
+npm run dev     # local dev (public site uses API defaults without a database)
 ```
 
 Without `DATABASE_URL`, the public site still renders built-in defaults and admin shows a
